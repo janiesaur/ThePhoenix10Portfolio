@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jane Ryza Lopez | The Phoenix Publication Portfolio | AY 2025-2026</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           CSS VARIABLES & THEME
+           ========================================== */
+        :root {
+            --paper: #F7F4EE;
+            --background: #ECE6DA;
+            --ink: #111111;
+            --accent: #3A3A3A;
+            --border: #B9B2A6;
+            --light-gray: #D5CEC0;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --text-color: #111111;
+            --light-text: #555555;
+        }
+
+        body.dark-mode {
+            --paper: #1a1a1a;
+            --background: #2a2a2a;
+            --ink: #F7F4EE;
+            --accent: #D0D0D0;
+            --border: #4a4a4a;
+            --light-gray: #3a3a3a;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --text-color: #F7F4EE;
+            --light-text: #CCCCCC;
+        }
+
+        /* ==========================================
+           CSS RESET
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Libre Baskerville', serif;
+            background-color: var(--background);
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.02) 2px,
+                    rgba(0, 0, 0, 0.02) 4px
+                );
+            color: var(--text-color);
+            line-height: 1.7;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Newspaper texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/></filter><rect width="100" height="100" fill="rgba(0,0,0,0.02)" filter="url(%23noise)"/></svg>');
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* ==========================================
+           NAVIGATION & HEADER
+           ========================================== */
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--paper);
+            border-bottom: 2px solid var(--border);
+            z-index: 1000;
+            box-shadow: 0 4px 12px var(--shadow);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        nav .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: letter-spacing 0.3s ease;
+        }
+
+        .logo:hover {
+            letter-spacing: 3px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--text-color);
+            transition: width 0.4s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Dark mode toggle */
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-color);
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .theme-toggle:hover {
+            background: var(--border);
+            opacity: 0.7;
+        }
+
+        /* ==========================================
+           HERO / COVER PAGE
+           ========================================== */
+        .hero {
+            background: var(--paper);
+            padding: 100px 40px;
+            border-bottom: 3px solid var(--ink);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .publication-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-top: 2px solid var(--ink);
+            border-bottom: 2px solid var(--ink);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pub-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 10vw, 96px);
+            font-weight: 900;
+            letter-spacing: -2px;
+            text-align: center;
+            margin: 40px 0;
+            line-height: 1;
+            color: var(--ink);
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant+Garamond', serif;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--accent);
+            font-weight: 400;
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        .hero-details {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 40px 0;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            animation: fadeInUp 1.6s ease-out;
+        }
+
+        .hero-article {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 50px;
+            margin-top: 50px;
+            align-items: start;
+        }
+
+        .article-col {
+            column-count: 2;
+            column-gap: 40px;
+            text-align: justify;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .article-col p:first-child::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            font-weight: 700;
+            float: left;
+            line-height: 0.8;
+            padding-right: 8px;
+            color: var(--accent);
+        }
+
+        .hero-image {
+            background: var(--background);
+            border: 2px solid var(--border);
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 8px 8px 0px var(--shadow);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ==========================================
+           CONTAINERS & SECTIONS
+           ========================================== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        section {
+            padding: 100px 40px;
+            position: relative;
+        }
+
+        section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 6vw, 56px);
+            margin-bottom: 60px;
+            position: relative;
+            padding-bottom: 30px;
+            color: var(--text-color);
+        }
+
+        section h2::before {
+            content: '◆';
+            display: block;
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: var(--accent);
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: var(--ink);
+        }
+
+        /* Alternating section backgrounds */
+        section:nth-child(odd) {
+            background: var(--paper);
+        }
+
+        section:nth-child(even) {
+            background: var(--background);
+        }
+
+        /* ==========================================
+           PROFILE SECTION
+           ========================================== */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .profile-card {
+            background: var(--background);
+            border: 2px solid var(--border);
+            padding: 40px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        section:nth-child(odd) .profile-card {
+            background: var(--paper);
+        }
+
+        section:nth-child(even) .profile-card {
+            background: var(--background);
+        }
+
+        .profile-info h3 {
+            font-family: 'Cormorant+Garamond', serif;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 20px 0 10px 0;
+            color: var(--text-color);
+        }
+
+        .profile-info p {
+            font-size: 15px;
+            margin-bottom: 15px;
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+
+        .profile-image {
+            aspect-ratio: 1;
+            background: var(--background);
+            border: 2px solid var(--border);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ==========================================
+           PUBLISHED OUTPUTS / GALLERY SECTIONS
+           ========================================== */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 8px 20px var(--shadow);
+            transform: rotate(-0.5deg);
+        }
+
+        .card:nth-child(even) {
+            transform: rotate(0.5deg);
+        }
+
+        .card:hover {
+            transform: translateY(-15px) rotate(0deg);
+            box-shadow: 0 20px 50px var(--shadow);
+            border-color: var(--ink);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 250px;
+            background: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.08);
+        }
+
+        .card-placeholder {
+            background: linear-gradient(135deg, #e8e0d5 0%, #d8cfc0 100%);
+            color: #999;
+            font-size: 13px;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 6px 12px;
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 700;
+            z-index: 10;
+        }
+
+        .card-date {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: var(--paper);
+            color: var(--ink);
+            padding: 4px 10px;
+            font-size: 9px;
+            border: 1px solid var(--border);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-title {
+            font-family: 'Cormorant+Garamond', serif;
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            line-height: 1.3;
+        }
+
+        .card-description {
+            font-size: 13px;
+            color: var(--light-text);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .card-meta {
+            font-size: 11px;
+            color: #888;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .card-link {
+            display: inline-block;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 8px 16px;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--ink);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .card-link:hover {
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        /* ==========================================
+           REFLECTION SECTION
+           ========================================== */
+        .reflection-article {
+            max-width: 900px;
+            margin: 40px auto;
+            column-count: 2;
+            column-gap: 50px;
+            text-align: justify;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .reflection-question {
+            font-family: 'Cormorant+Garamond', serif;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 40px 0 15px 0;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .reflection-answer {
+            margin-bottom: 30px;
+            color: var(--light-text);
+        }
+
+        /* ==========================================
+           CONTACT SECTION
+           ========================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: var(--paper);
+            border: 2px solid var(--border);
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--ink);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .contact-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+
+        .contact-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .contact-label {
+            font-family: 'Cormorant+Garamond', serif;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .contact-info {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            word-break: break-word;
+        }
+
+        .copy-btn {
+            background: var(--ink);
+            color: var(--paper);
+            border: 1px solid var(--ink);
+            padding: 10px 18px;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .copy-btn:hover {
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        .copy-btn.copied {
+            background: #6B9B6B;
+            border-color: #6B9B6B;
+            color: white;
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        footer {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 40px;
+            text-align: center;
+            border-top: 3px solid var(--ink);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* ==========================================
+           MODAL
+           ========================================== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(17, 17, 17, 0.9);
+            animation: fadeIn 0.4s ease;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        body.dark-mode .modal {
+            background-color: rgba(0, 0, 0, 0.95);
+        }
+
+        .modal-content {
+            background: var(--paper);
+            margin: 60px auto;
+            padding: 0;
+            max-width: 900px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(100px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 40px;
+            position: relative;
+        }
+
+        .close-modal {
+            color: var(--paper);
+            float: right;
+            font-size: 32px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .modal-image {
+            width: 100%;
+            display: block;
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .modal-description {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        /* ==========================================
+           SCROLL ANIMATIONS
+           ========================================== */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .scroll-reveal.active {
+            animation: revealUp 0.8s ease-out forwards;
+        }
+
+        @keyframes revealUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+           ========================================== */
+        @media (max-width: 1024px) {
+            nav .nav-container,
+            .container {
+                padding: 0 30px;
+            }
+
+            section {
+                padding: 80px 30px;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            .hero {
+                padding: 60px 30px;
+            }
+
+            .hero-article {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .article-col {
+                column-count: 1;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .reflection-article {
+                column-count: 1;
+                column-gap: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav .nav-container {
+                padding: 0 20px;
+                height: 70px;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 11px;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 22px;
+            }
+
+            .hero-details {
+                gap: 30px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            section h2 {
+                font-size: 28px;
+                margin-bottom: 40px;
+            }
+
+            .grid-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .card {
+                transform: rotate(0deg) !important;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 40px auto;
+            }
+
+            .modal-header {
+                padding: 25px;
+            }
+
+            .modal-title {
+                font-size: 24px;
+            }
+
+            .modal-body {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav .nav-container {
+                padding: 0 15px;
+            }
+
+            nav ul {
+                gap: 10px;
+                font-size: 10px;
+            }
+
+            .hero {
+                padding: 30px 15px;
+            }
+
+            .hero-title {
+                font-size: 24px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .hero-details {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            section {
+                padding: 40px 15px;
+            }
+
+            section h2 {
+                font-size: 22px;
+            }
+
+            .grid-layout {
+                gap: 20px;
+            }
+
+            .copy-btn {
+                padding: 8px 12px;
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">JRL</a>
+            <ul id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#profile">Profile</a></li>
+                <li><a href="#outputs">Published Outputs</a></li>
+                <li><a href="#events">Events & Projects</a></li>
+                <li><a href="#ga">General Assemblies</a></li>
+                <li><a href="#seminars">Seminars</a></li>
+                <li><a href="#reflection">Reflection</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+        </div>
+    </nav>
+
+    <!-- HERO / COVER PAGE -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="publication-header">
+                <div class="pub-name">The Phoenix Publication • City College of Angeles</div>
+            </div>
+
+            <h1 class="hero-title">Jane Ryza Lopez</h1>
+            <h2 class="hero-subtitle">The Phoenix Portfolio</h2>
+
+            <div class="hero-details">
+                <div>Academic Year 2025–2026</div>
+                <div>Layout Artist • Former Photojournalist</div>
+                <div>3rd Year Student</div>
+            </div>
+
+            <div class="hero-article">
+                <div class="article-col">
+                    <p>Welcome to my comprehensive academic portfolio for Academic Year 2025–2026. This digital portfolio documents my journey as a member of The Phoenix Publication, showcasing my contributions, growth, and experiences within the organization. As a dedicated student journalist, I have contributed to the publication through my roles as both Photojournalist and Layout Artist, developing expertise in visual storytelling, publication design, and editorial excellence.</p>
+                    <p>Throughout my tenure at The Phoenix, I have participated in various events, general assemblies, seminars, and workshops that have enhanced my skills and deepened my understanding of journalism and media production. This portfolio reflects not only my published works but also my commitment to the organization's mission and my personal growth as a media professional.</p>
+                </div>
+                <div class="hero-image">
+                    <img src="Jane.png" alt="Jane Ryza Lopez" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFILE SECTION -->
+    <section class="profile-section" id="profile">
+        <div class="container">
+            <h2>Professional Profile</h2>
+            
+            <div class="profile-grid">
+                <div class="profile-image scroll-reveal">
+                    <img src="Jane.png" alt="Jane Ryza Lopez" onerror="this.style.display='none'">
+                </div>
+
+                <div class="profile-card scroll-reveal">
+                    <div class="profile-info">
+                        <h3>Full Name</h3>
+                        <p>Jane Ryza Lopez</p>
+
+                        <h3>Current Course</h3>
+                        <p>Bachelor of Science in Computer Science (BSCS)</p>
+
+                        <h3>Year Level</h3>
+                        <p>3rd Year Student</p>
+
+                        <h3>Institution</h3>
+                        <p>City College of Angeles</p>
+
+                        <h3>Organization</h3>
+                        <p>The Phoenix Publication</p>
+
+                        <h3>Current Position</h3>
+                        <p>Layout Artist</p>
+
+                        <h3>Former Position</h3>
+                        <p>Photojournalist</p>
+
+                        <h3>Membership Duration</h3>
+                        <p>2nd Year Member (2024–Present)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PUBLISHED OUTPUTS -->
+    <section id="outputs">
+        <div class="container">
+            <h2>Published Outputs</h2>
+            <div class="grid-layout" id="outputsGrid">
+                <!-- Generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENTS AND PROJECTS -->
+    <section id="events">
+        <div class="container">
+            <h2>Events & Projects</h2>
+            <div class="grid-layout" id="eventsGrid">
+                <!-- Generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- GENERAL ASSEMBLIES -->
+    <section id="ga">
+        <div class="container">
+            <h2>General Assemblies</h2>
+            <div class="grid-layout" id="gaGrid">
+                <!-- Generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SEMINARS AND WORKSHOPS -->
+    <section id="seminars">
+        <div class="container">
+            <h2>Seminars & Workshops</h2>
+            <div class="grid-layout" id="seminarsGrid">
+                <!-- Generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section id="reflection">
+        <div class="container">
+            <h2>Reflection & Insights</h2>
+            
+            <article class="reflection-article">
+                <div class="reflection-question">1. How has your experience in The Phoenix been so far?</div>
+                <div class="reflection-answer">
+                    My experience at The Phoenix Publication has been transformative and deeply rewarding. From my initial entry as a Photojournalist to my current role as Layout Artist, I have continuously grown in both technical skills and personal development. Being part of a dedicated team of journalists and editors has exposed me to the realities of publication production, the importance of visual communication, and the responsibility that comes with informing our campus community. Every project, whether capturing a pivotal moment through photography or designing a compelling layout, has reinforced my passion for journalism and media. The collaborative environment at The Phoenix has taught me valuable lessons about teamwork, deadline management, and creative problem-solving.
+                </div>
+
+                <div class="reflection-question">2. What have you learned from being a member of the publication?</div>
+                <div class="reflection-answer">
+                    Through my tenure at The Phoenix, I have learned that journalism is far more than just writing or photography—it is a comprehensive craft that requires understanding audience psychology, visual hierarchy, design principles, and editorial judgment. My journey from Photojournalist to Layout Artist has given me a holistic perspective on publication production. I have learned the technical aspects of layout design, the art of typography, and how to create visual narratives that engage readers. Beyond technical skills, I have developed an appreciation for accuracy, ethics in journalism, and the power of media to influence public opinion. I have also learned the importance of meeting deadlines, managing multiple projects simultaneously, and adapting quickly to editorial changes and feedback.
+                </div>
+
+                <div class="reflection-question">3. What do you look forward to achieving or experiencing in The Phoenix?</div>
+                <div class="reflection-answer">
+                    Moving forward, I am excited to continue contributing to The Phoenix Publication and further develop my expertise in publication design and visual storytelling. I aspire to mentor newer members and share the knowledge I have gained through my experience. I am particularly interested in exploring innovative design approaches that can enhance reader engagement and exploring how digital and print formats can complement each other. Additionally, I hope to be involved in special publication projects and significant coverage that will challenge my skills and creativity. Ultimately, my goal is to leave a lasting positive impact on The Phoenix Publication and to help establish new standards for editorial excellence within our student media organization. I am committed to growing as a journalist and designer while contributing meaningfully to our campus community.
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="container">
+            <h2>Contact Information</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-card scroll-reveal stagger-1">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-label">Phone</div>
+                    <div class="contact-info" id="phoneNumber">09696141834</div>
+                    <button class="copy-btn" onclick="copyToClipboard('phoneNumber')">Copy Number</button>
+                </div>
+
+                <div class="contact-card scroll-reveal stagger-2">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-info" id="emailAddress">jrlopez23-0207@cca.edu.ph</div>
+                    <button class="copy-btn" onclick="copyToClipboard('emailAddress')">Copy Email</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-modal">&times;</span>
+                <h2 class="modal-title" id="modalTitle">Title</h2>
+            </div>
+            <img id="modalImage" src="" alt="" class="modal-image">
+            <div class="modal-body">
+                <p class="modal-description" id="modalDescription">Description</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-title">THE PHOENIX PUBLICATION</div>
+            <div>© 2025–2026 Jane Ryza Lopez | City College of Angeles</div>
+            <div style="margin-top: 10px; font-size: 11px; opacity: 0.8;">Student Journalist Portfolio | Academic Year 2025–2026</div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // HARDCODED CONTENT ARRAYS
+        // ==========================================
+
+        // Published Outputs - 24 Items
+        const publishedOutputs = [
+            {
+                title: "Cat Cards",
+                category: "Layout Design",
+                image: "1.png",
+                description: "Created layouts for the Campus cats' cat cards.",
+                date: "1"
+            },
+            {
+                title: "Stop Motion Voice Over",
+                category: "Voice Over",
+                image: "2.png",
+                description: "Mic On voice over for the Stop Motion video project.",
+                date: "2"
+            },
+            {
+                title: "Check Your Stand",
+                category: "Layout Design",
+                image: "3.png",
+                description: "Created the layout and interviewed the CSC candidates for their perspectives.",
+                date: "3"
+            },
+            {
+                title: "Goodluck for Exams",
+                category: "Layout Design",
+                image: "4.png",
+                description: "Witty exam preparation layouts that is relatable with high gas price.",
+                date: "4"
+            },
+            {
+                title: "Christmas Card 1",
+                category: "Photojournalism",
+                image: "5.png",
+                description: "Commemorative special edition design with elaborate visual elements and creative direction.",
+                date: "5"
+            },
+            {
+                title: "Pamanaggap 2025",
+                category: "Photojournalism",
+                image: "6.png",
+                description: "Covered for Pamanaggap 2025.",
+                date: "6"
+            },
+            {
+                title: "Two Sides of the Same Street",
+                category: "Photojournalism, Layout, Writing",
+                image: "7.png",
+                description: "Special projects for Photojournalists.",
+                date: "7"
+            },
+            {
+                title: "Inkanto",
+                category: "Layout Design",
+                image: "8.png",
+                description: "Created the layout for the Inkanto project",
+                date: "8"
+            },
+            {
+                title: "Marcelo H. Del Pilar Feature",
+                category: "Layout Design",
+                image: "9.png",
+                description: "Created the layout for the Marcelo H. Del Pilar Day",
+                date: "9"
+            },
+            {
+                title: "Pride Month",
+                category: "Layout Design",
+                image: "10.png",
+                description: "Created the layout for the Pride Month issue",
+                date: "10"
+            },
+            {
+                title: "CSC Elections Coverage",
+                category: "Layout Design",
+                image: "11.png",
+                description: "CSC elections coverage layout for PRIMER and MDA.",
+                date: "11"
+            },
+            {
+                title: "Christmas Card 2",
+                category: "Photojournalism",
+                image: "12.png",
+                description: "Captured photos for the Christmas Card 2.",
+                date: "12"
+            },
+            {
+                title: "Merry Christmas Layout",
+                category: "Layout Design",
+                image: "13.png",
+                description: "Created the layout for the Merry Christmas issue.",
+                date: "13"
+            },
+            {
+                title: "Semester Wrap Up Layout",
+                category: "Layout Design",
+                image: "14.png",
+                description: "Created the layout for the Semester Wrap Up issue.",
+                date: "14"
+            },
+            {
+                title: "CSC Election Results Layout",
+                category: "Layout Design",
+                image: "15.png",
+                description: "Created the layout for the CSC election results issue.",
+                date: "15"
+            },
+            {
+                title: "Rizal Day Pubmat",
+                category: "Layout Design",
+                image: "16.png",
+                description: "Created the layout for the Rizal Day publication.",
+                date: "16"
+            },
+            {
+                title: "All Saints Day Pubmat",
+                category: "Layout Design",
+                image: "17.png",
+                description: "Created the layout for the All Saints Day publication.",
+                date: "17"
+            },
+            {
+                title: "Bonifacio Day Pubmat",
+                category: "Layout Design",
+                image: "18.png",
+                description: "Created the layout for the Bonifacio Day publication.",
+                date: "18"
+            },
+            {
+                title: "FITA Sampling event",
+                category: "Photojournalism",
+                image: "19.png",
+                description: "Covered for the FITA Sampling event.",
+                date: "19"
+            },
+            {
+                title: "Jose Abad Santos Feature",
+                category: "Layout Design",
+                image: "20.png",
+                description: "Created the layout for the Jose Abad Santos feature.",
+                date: "20"
+            },
+            {
+                title: "Kapampamangan IV",
+                category: "Photojournalism",
+                image: "21.png",
+                description: "Covered the Kapampamangan IV event.",
+                date: "21"
+            },
+            {
+                title: "Pamananggap 2",
+                category: "Photojournalism",
+                image: "22.png",
+                description: "Covered the Pamananggap 2 event.",
+                date: "22"
+            },
+            {
+                title: "BAck to School Pubmat",
+                category: "Layout Design",
+                image: "23.png",
+                description: "Created the layout for the Back to School publication.",
+                date: "23"
+            },
+            {
+                title: "ILI Infographics",
+                category: "Layout Design",
+                image: "24.png",
+                description: "Created the infographics for the ILI publication.",
+                date: "24"
+            }
+        ];
+
+        // Events and Projects - 24 Items
+        const events = [
+            {
+                title: "CULEGURAN 2026",
+                category: "Project",
+                image: "Cule26.png",
+                description: "Helped organize and execute the CULEGURAN 2026 event.",
+                date: "Feb 2026",
+                role: "Event Organizer"
+            },
+            {
+                title: "Luminaria Nights 2026",
+                category: "Covered Event",
+                image: "LumNights.png",
+                description: "Covered the Luminaria Nights 2026 event.",
+                date: "April 2026",
+                role: "Photojournalist"
+            },
+        ]            
+        // General Assemblies - 24 Items
+        const generalAssemblies = [
+            {
+                title: "General Assembly X",
+                category: "GA",
+                image: "gaX.png",
+                description: "Attended and participated in the General Assembly X.",
+                date: "X",
+                attendance: "Present"
+            },
+            {
+                title: "General Assembly X.5",
+                category: "GA",
+                image: "gaX5.png",
+                description: "Attended and participated in the General Assembly X.5.",
+                date: "X.5",
+                attendance: "Present"
+            },
+        ];    
+
+        // ==========================================
+        // RENDER FUNCTIONS
+        // ==========================================
+
+        function renderCards(data, gridId, type) {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = data.map((item, index) => `
+                <div class="card scroll-reveal stagger-${(index % 6) + 1}" onclick="openModal('${item.title}', '${item.image}', '${item.description}')">
+                    <div class="card-image">
+                        <img src="${item.image}" alt="${item.title}" class="card-placeholder" onerror="this.classList.add('card-placeholder')">
+                        <div class="card-badge">${item.category}</div>
+                        <div class="card-date">${item.date}</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${item.title}</h3>
+                        <p class="card-description">${item.description}</p>
+                        ${item.role ? `<div class="card-meta">Role: ${item.role}</div>` : ''}
+                        ${item.attendance ? `<div class="card-meta">Attendance: ${item.attendance}</div>` : ''}
+                        ${item.facebookLink ? `<a href="${item.facebookLink}" target="_blank" class="card-link">View Post</a>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openModal(title, image, description) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalImage').src = image;
+            document.getElementById('modalDescription').textContent = description;
+            document.getElementById('detailModal').style.display = 'block';
+        }
+
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = '✓ Copied!';
+                button.classList.add('copied');
+
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // ==========================================
+        // DARK MODE TOGGLE
+        // ==========================================
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️ Light';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️ Light';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙 Dark';
+            }
+        });
+
+        // ==========================================
+        // MODAL CLOSE
+        // ==========================================
+        const modal = document.getElementById('detailModal');
+        const closeModal = document.querySelector('.close-modal');
+
+        closeModal.onclick = () => {
+            modal.style.display = 'none';
+        };
+
+        window.onclick = (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+
+        // ==========================================
+        // SCROLL REVEAL
+        // ==========================================
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.scroll-reveal');
+
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+
+        // ==========================================
+        // SMOOTH SCROLL
+        // ==========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCards(publishedOutputs, 'outputsGrid', 'outputs');
+            renderCards(events, 'eventsGrid', 'events');
+            renderCards(generalAssemblies, 'gaGrid', 'ga');
+            renderCards(seminars, 'seminarsGrid', 'seminars');
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>
